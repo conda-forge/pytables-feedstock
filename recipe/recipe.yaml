@@ -69,6 +69,10 @@ tests:
       - ptrepack -h
       - pttree -h
       - pip check
+      - python run_test.py
+    files:
+      recipe:
+        - run_test.py
 
 about:
   license: BSD-3-Clause
