@@ -12,9 +12,10 @@ source:
   sha256: 78abcf413091bc7c1e4e8c10fbbb438d1ac0b5a87436c5b972c3e8253871b6fb
   patches:
     - do_not_rely_on_python-blosc2.patch
+    - cve-2026-134019-allow-pickle.patch
 
 build:
-  number: 13
+  number: 14
   skip: match(python, "<3.11")
   script:
     env:
