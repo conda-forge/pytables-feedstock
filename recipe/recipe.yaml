@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "3.11.1"
+  version: "3.12.0"
 
 package:
   name: pytables
@@ -9,13 +9,13 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/t/tables/tables-${{ version }}.tar.gz
-  sha256: 78abcf413091bc7c1e4e8c10fbbb438d1ac0b5a87436c5b972c3e8253871b6fb
+  sha256: 68bbb72963564b4caf4716e97fac7c809430a6a2b0928a3667eb8e97140f19fa
   patches:
     - do_not_rely_on_python-blosc2.patch
     - cve-2026-134019-allow-pickle.patch
 
 build:
-  number: 14
+  number: 0
   skip: match(python, "<3.11")
   script:
     env:
