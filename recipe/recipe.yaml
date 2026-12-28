@@ -32,8 +32,10 @@ requirements:
       then:
         - python
         - cross-python_${{ target_platform }}
-        - cython >=0.29.32
-        - numpy
+        - cython >=3.2
+        - numpy >=2.0
+        - packaging
+        - py-cpuinfo
     - ${{ stdlib("c") }}
     - ${{ compiler("c") }}
     - ${{ compiler("cxx") }}
@@ -41,22 +43,21 @@ requirements:
     - python
     - setuptools
     - pip
-    - cython >=0.29.32
-    - numpy
+    - cython >=3.2
+    - numpy >=2.0
     - blosc
     - bzip2
-    - c-blosc2 >=2.14.4
+    - c-blosc2 >=2.11.0
     # Ensure that we build with nompi variant
     # it provides downstream packages with the most flexibility
     - hdf5 * nompi_*
     - zlib
   run:
     - python
-    - numpy >=1.20.0
-    - numexpr
+    - numpy >=2.0
+    - numexpr >=2.6.2
     - packaging
     - py-cpuinfo
-    - typing-extensions >=4.4.0
 
 tests:
   - requirements:
@@ -64,15 +65,15 @@ tests:
         - setuptools
         - pip
     script:
+      - pip check
       - pt2to3 -h
       - ptdump -h
       - ptrepack -h
       - pttree -h
-      - pip check
-      - python run_test.py
+      - python -c "import sys, tests; sys.exit(tests.test())"
     files:
-      recipe:
-        - run_test.py
+      source:
+        - tests
 
 about:
   license: BSD-3-Clause
