@@ -1,17 +1,17 @@
 diff --git a/pyproject.toml b/pyproject.toml
-index f838c314..c9a56af1 100644
+index 7c093b53..992adb8f 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -16,7 +16,7 @@ requires = [
+@@ -11,7 +11,7 @@ requires = [
      # Included here for seamless wheel builds.
      # Packagers can choose to replace it by externally provided
      # c-blosc2 library and headers
--    "blosc2 >= 2.3.0",
-+    # "blosc2 >= 2.3.0",
+-    "blosc2 >= 3.2.0",
++    # "blosc2 >= 3.2.0",
  ]
  build-backend = "setuptools.build_meta"
  # build-backend = "mesonpy"  # and replace ``setuptools`` above
-@@ -76,7 +76,7 @@ dependencies = [
+@@ -69,7 +69,7 @@ dependencies = [
      "numexpr >= 2.6.2",
      "packaging",
      "py-cpuinfo",
