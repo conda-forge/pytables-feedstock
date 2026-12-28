@@ -44,7 +44,7 @@ requirements:
     - setuptools
     - pip
     - cython >=3.2
-    - numpy >=2.0
+    - numpy
     - blosc
     - bzip2
     - c-blosc2 >=2.11.0
